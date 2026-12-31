@@ -1,0 +1,35 @@
+# Shared settings. Put your MySQL password in config/local.yaml (not pushed to GitHub).
+mysql:
+  host: localhost
+  port: 3306
+  user: root
+  password: ""
+  database: carepoint_dw
+
+paths:
+  raw: data/raw
+  outputs: outputs
+
+load:
+  mode: incremental        # incremental | full (--full on the command line overrides)
+
+thresholds:
+  min_rows_for_gate: 50      # very small files are quarantined row by row, not blocked
+  max_reject_rate: 0.10    # a batch file with more rejected rows than this is BLOCKED
+  lab_late_hours: 24       # result slower than this = LATE_RESULT warning
+  lab_pending_hours: 48    # pending longer than this is reported by Q06
+  late_arrival_days: 3     # updated_at this long after the event = late-arriving row
+
+# source name -> file name (load order matters: parents first)
+sources:
+  department: department_master.csv
+  doctor: doctor_master.csv
+  patient: patient_master.csv
+  appointment: appointments.csv
+  visit: visits.csv
+  lab_order: lab_orders.csv
+  prescription: prescriptions.csv
+  pharmacy_dispensing: pharmacy_dispensing.csv
+  bill: bills.csv
+  payment: payments.csv
+  admission: admissions_discharge.csv
