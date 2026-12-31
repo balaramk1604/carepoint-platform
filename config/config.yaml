@@ -11,7 +11,21 @@ paths:
   outputs: outputs
 
 load:
+  batch_id: batch1
   mode: incremental        # incremental | full (--full on the command line overrides)
+
+targets:
+  department: department
+  doctor: doctor
+  patient: patient
+  appointment: appointment
+  visit: visit
+  lab_order: lab_order
+  prescription: prescription
+  pharmacy_dispensing: pharmacy_dispensing
+  bill: bill
+  payment: payment
+  admission: admission
 
 thresholds:
   min_rows_for_gate: 50      # very small files are quarantined row by row, not blocked
