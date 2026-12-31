@@ -87,7 +87,7 @@ def load_source(conn, source, df, run_id):
         return ins, upd
     if source == "department":
         track_department_history(conn, df)
-    return upsert(conn, source, df, run_id)
+    return upsert(conn, CFG['targets'][source], df, run_id)
 
 
 def run_etl(batch, full=False, fail_at=None):

@@ -8,12 +8,14 @@ def main():
     ap.add_argument("command", choices=["check", "init", "generate", "profile", "etl", "status", "queries",
                                         "incident", "exceptions", "dashboard", "lineage", "perf"])
     ap.add_argument("name", nargs="?", help="incident name, or query code such as Q09")
-    ap.add_argument("--batch", default="batch1")
+    ap.add_argument("--batch", help="batch folder")
     ap.add_argument("--full", action="store_true", help="ignore watermark and file hash")
     ap.add_argument("--fail-at", help="simulate a failure while loading this source")
     a = ap.parse_args()
 
     from src import db, reports
+    from src.config import CFG
+    a.batch = a.batch or CFG['load']['batch_id']
     if a.command == "check":
         conn = db.connect(use_db=False)
         print("MySQL connection OK. Server version:", db.query(conn, "SELECT VERSION() AS v").iat[0, 0])
